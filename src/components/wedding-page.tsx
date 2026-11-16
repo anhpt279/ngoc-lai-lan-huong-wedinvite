@@ -24,7 +24,6 @@ function BlankValue({ value, label }: { value: string; label: string }) {
 
 export function WeddingPage({ side }: { side: WeddingSide }) {
   const family = wedding.sides[side];
-  const ceremonyFamily = wedding.sides[wedding.ceremony.side];
   const coupleNames = `${wedding.groom.shortName} & ${wedding.bride.shortName}`;
   const coupleTitle = (
     <>
@@ -179,11 +178,11 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <p className="event-lunar">
               Nhằm ngày {wedding.ceremony.lunarDate} âm lịch
             </p>
-            <h4>Tại {ceremonyFamily.location.toLowerCase()}</h4>
-            <address>{ceremonyFamily.address}</address>
+            <h4>Tại {family.location.toLowerCase()}</h4>
+            <address>{family.address}</address>
             <a
               className="map-link"
-              href={mapsLink(ceremonyFamily.address)}
+              href={mapsLink(family.address)}
               target="_blank"
               rel="noopener noreferrer"
             >
