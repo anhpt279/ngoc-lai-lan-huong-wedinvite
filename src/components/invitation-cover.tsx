@@ -14,6 +14,11 @@ export function InvitationCover({
 }) {
   const [phase, setPhase] = useState<"closed" | "opening" | "open">("closed");
   const button = useRef<HTMLButtonElement>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    return () => audio.current?.pause();
+  }, []);
 
   useEffect(() => {
     if (window.location.hash) {
@@ -51,6 +56,10 @@ export function InvitationCover({
 
   function open() {
     if (phase !== "closed") return;
+    audio.current ??= new Audio("/audio.mp3");
+    void audio.current.play().catch((error: unknown) => {
+      console.error("Không thể phát nhạc thiệp cưới.", error);
+    });
     try {
       sessionStorage.setItem("wedding-invitation-opened", "true");
     } catch {
