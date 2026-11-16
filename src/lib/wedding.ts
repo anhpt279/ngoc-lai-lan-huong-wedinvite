@@ -71,6 +71,18 @@ export const wedding = {
     "Chúng mình sẽ cùng nhau viết tiếp một hành trình mới – nơi chúng mình sẽ cùng nắm tay nhau, vun đắp yêu thương và xây dựng một mái ấm của riêng mình. Trong ngày trọng đại này, chúng mình mong được đón nhận sự hiện diện, những nụ cười và lời chúc phúc yêu thương từ gia đình, bạn bè – những người đã luôn đồng hành và dành tình cảm cho chúng mình.",
 };
 
+export function getWeddingParties(side: WeddingSide) {
+  const groom = {
+    person: wedding.groom,
+    family: wedding.sides["nha-trai"],
+  };
+  const bride = {
+    person: wedding.bride,
+    family: wedding.sides["nha-gai"],
+  };
+  return side === "nha-gai" ? [bride, groom] : [groom, bride];
+}
+
 export function isWeddingSide(value: unknown): value is WeddingSide {
   return value === "nha-trai" || value === "nha-gai";
 }

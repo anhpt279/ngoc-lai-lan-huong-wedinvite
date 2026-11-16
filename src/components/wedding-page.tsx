@@ -3,6 +3,7 @@ import {
   wedding,
   mapsLink,
   displayDate,
+  getWeddingParties,
   type WeddingSide,
 } from "@/lib/wedding";
 import { Icon } from "./icon";
@@ -24,15 +25,17 @@ function BlankValue({ value, label }: { value: string; label: string }) {
 
 export function WeddingPage({ side }: { side: WeddingSide }) {
   const family = wedding.sides[side];
-  const coupleNames = `${wedding.groom.shortName} & ${wedding.bride.shortName}`;
+  const parties = getWeddingParties(side);
+  const [first, second] = parties;
+  const coupleNames = `${first.person.shortName} & ${second.person.shortName}`;
   const coupleTitle = (
     <>
-      {wedding.groom.shortName}
+      {first.person.shortName}
       <span className="name-heart" aria-hidden="true">
         <Icon name="heart" />
       </span>
       <span className="sr-only"> và </span>
-      {wedding.bride.shortName}
+      {second.person.shortName}
     </>
   );
   const dateLabel = displayDate(wedding.ceremony.date).replaceAll(" / ", ".");
@@ -44,7 +47,11 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           <span className="ambient-petal" key={index} />
         ))}
       </div>
-      <InvitationCover names={coupleTitle} date={dateLabel} />
+      <InvitationCover
+        names={coupleTitle}
+        date={dateLabel}
+        initials={side === "nha-gai" ? ["H", "A"] : ["A", "H"]}
+      />
       <main id="main">
         <section className="cover-photo" aria-labelledby="couple-names">
           <Photo
@@ -139,32 +146,25 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             dự {family.ceremonyName.toLowerCase()} cùng gia đình chúng tôi
           </h2>
           <div className="families">
-            <article>
-              <h3>Nhà trai</h3>
-              <p>
-                Ông {wedding.groom.father}
-                <br />
-                Bà {wedding.groom.mother}
-              </p>
-              <address>{wedding.sides["nha-trai"].address}</address>
-            </article>
-            <article>
-              <h3>Nhà gái</h3>
-              <p>
-                Ông {wedding.bride.father}
-                <br />
-                Bà {wedding.bride.mother}
-              </p>
-              <address>{wedding.sides["nha-gai"].address}</address>
-            </article>
+            {parties.map(({ person, family }) => (
+              <article key={family.label}>
+                <h3>{family.label}</h3>
+                <p>
+                  Ông {person.father}
+                  <br />
+                  Bà {person.mother}
+                </p>
+                <address>{family.address}</address>
+              </article>
+            ))}
           </div>
           <div className="invitation-names handwriting">
-            <span>{wedding.groom.name}</span>
+            <span>{first.person.name}</span>
             <span className="names-heart" aria-hidden="true">
               <Icon name="heart" size={25} />
             </span>
             <span className="sr-only">và</span>
-            <span>{wedding.bride.name}</span>
+            <span>{second.person.name}</span>
           </div>
           <article className="event-card" aria-labelledby="ceremony-title">
             <h3 id="ceremony-title">{family.ceremonyName}</h3>

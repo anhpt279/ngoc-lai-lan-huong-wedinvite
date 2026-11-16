@@ -6,9 +6,11 @@ import { Icon } from "./icon";
 export function InvitationCover({
   names,
   date,
+  initials = ["A", "H"],
 }: {
   names: ReactNode;
   date: string;
+  initials?: [string, string];
 }) {
   const [phase, setPhase] = useState<"closed" | "opening" | "open">("closed");
   const button = useRef<HTMLButtonElement>(null);
@@ -80,7 +82,9 @@ export function InvitationCover({
           {names}
         </h2>
         <span className="opening-seal" aria-hidden="true">
-          A<Icon name="heart" size={19} />H
+          {initials[0]}
+          <Icon name="heart" size={19} />
+          {initials[1]}
         </span>
         <p className="opening-date">{date}</p>
         <button

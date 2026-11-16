@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { displayDate, isWeddingSide, wedding } from "@/lib/wedding";
+import {
+  displayDate,
+  getWeddingParties,
+  isWeddingSide,
+  wedding,
+} from "@/lib/wedding";
 import { WeddingPage } from "@/components/wedding-page";
 
 export const dynamicParams = false;
@@ -16,11 +21,12 @@ export async function generateMetadata({
   const { side } = await params;
   if (!isWeddingSide(side)) return {};
   const family = wedding.sides[side];
+  const [first, second] = getWeddingParties(side);
   const title = `Thiệp mời ${family.ceremonyName.toLowerCase()}`;
-  const coupleNames = `${wedding.groom.shortName} & ${wedding.bride.shortName}`;
-  const description = `Trân trọng kính mời bạn chung vui trong ${family.ceremonyName.toLowerCase()} của ${wedding.groom.name} và ${wedding.bride.name}, ngày ${displayDate(wedding.ceremony.date).replaceAll(" / ", "/")}.`;
+  const coupleNames = `${first.person.shortName} & ${second.person.shortName}`;
+  const description = `Trân trọng kính mời bạn chung vui trong ${family.ceremonyName.toLowerCase()} của ${first.person.name} và ${second.person.name}, ngày ${displayDate(wedding.ceremony.date).replaceAll(" / ", "/")}.`;
   return {
-    title,
+    title: { absolute: `${title} · ${coupleNames}` },
     description,
     alternates: { canonical: `/${side}` },
     openGraph: {
