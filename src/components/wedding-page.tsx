@@ -26,6 +26,16 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
   const family = wedding.sides[side];
   const ceremonyFamily = wedding.sides[wedding.ceremony.side];
   const coupleNames = `${wedding.groom.shortName} & ${wedding.bride.shortName}`;
+  const coupleTitle = (
+    <>
+      {wedding.groom.shortName}
+      <span className="name-heart" aria-hidden="true">
+        <Icon name="heart" />
+      </span>
+      <span className="sr-only"> và </span>
+      {wedding.bride.shortName}
+    </>
+  );
   const dateLabel = displayDate(wedding.ceremony.date).replaceAll(" / ", ".");
 
   return (
@@ -35,7 +45,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           <span className="ambient-petal" key={index} />
         ))}
       </div>
-      <InvitationCover names={coupleNames} date={dateLabel} />
+      <InvitationCover names={coupleTitle} date={dateLabel} />
       <main id="main">
         <section className="cover-photo" aria-labelledby="couple-names">
           <Photo
@@ -48,7 +58,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           <div className="photo-shade" aria-hidden="true" />
           <div className="cover-caption">
             <h1 id="couple-names" className="handwriting" tabIndex={-1}>
-              {coupleNames}
+              {coupleTitle}
             </h1>
             <p>Save the date</p>
             <time dateTime={wedding.ceremony.date}>{dateLabel}</time>
@@ -151,7 +161,10 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           </div>
           <div className="invitation-names handwriting">
             <span>{wedding.groom.name}</span>
-            <span className="names-ampersand">&</span>
+            <span className="names-heart" aria-hidden="true">
+              <Icon name="heart" size={25} />
+            </span>
+            <span className="sr-only">và</span>
             <span>{wedding.bride.name}</span>
           </div>
           <article className="event-card" aria-labelledby="ceremony-title">

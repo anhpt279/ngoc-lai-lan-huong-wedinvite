@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Icon } from "./icon";
 
 export function InvitationCover({
   names,
   date,
 }: {
-  names: string;
+  names: ReactNode;
   date: string;
 }) {
   const [phase, setPhase] = useState<"closed" | "opening" | "open">("closed");
@@ -79,7 +80,7 @@ export function InvitationCover({
           {names}
         </h2>
         <span className="opening-seal" aria-hidden="true">
-          A<span>&</span>H
+          A<Icon name="heart" size={19} />H
         </span>
         <p className="opening-date">{date}</p>
         <button

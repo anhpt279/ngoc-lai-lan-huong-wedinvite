@@ -79,6 +79,16 @@ svg {
   line-height: 1.1;
   letter-spacing: -0.04em;
 }
+.name-heart {
+  display: inline-flex;
+  align-items: center;
+  margin-inline: 0.18em;
+  vertical-align: baseline;
+}
+.name-heart svg {
+  width: 0.5em;
+  height: 0.5em;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -432,7 +442,10 @@ svg {
   font-size: clamp(35px, 9.7vw, 49px);
   line-height: 1.2;
 }
-.names-ampersand {
+.names-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 34px;
   padding: 2px 0;
 }
@@ -903,6 +916,7 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 5px;
   width: 95px;
   height: 95px;
   margin: 45px auto 30px;
@@ -914,11 +928,6 @@ textarea {
   box-shadow: 0 3px 14px #30101340;
   outline: 1px solid #f6dfa4;
   outline-offset: -6px;
-}
-.opening-seal > span {
-  font-family: var(--script);
-  font-style: italic;
-  padding-inline: 4px;
 }
 .opening-date {
   font-size: 17px;
