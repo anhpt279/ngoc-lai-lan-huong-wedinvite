@@ -23,6 +23,7 @@ export const wedding = {
   sides: {
     "nha-trai": {
       label: "Nhà trai",
+      ceremonyName: "Lễ thành hôn",
       location: "Tư gia nhà trai",
       address:
         "Số nhà 237, đường Măng Non, Thôn Quỳnh Tiến, Xã Tượng Lĩnh, Tỉnh Thanh Hóa",
@@ -31,6 +32,7 @@ export const wedding = {
     },
     "nha-gai": {
       label: "Nhà gái",
+      ceremonyName: "Lễ vu quy",
       location: "Tư gia nhà gái",
       address: "Xóm 3, Thôn Đình Cao, Xã Tiên Tiến, Tỉnh Hưng Yên",
       province: "Hưng Yên",

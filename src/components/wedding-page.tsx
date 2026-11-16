@@ -80,7 +80,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
         </nav>
         <section
           className="countdown-section"
-          aria-label="Đếm ngược đến lễ thành hôn"
+          aria-label={`Đếm ngược đến ${family.ceremonyName.toLowerCase()}`}
         >
           <p>
             We will become
@@ -136,7 +136,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           <h2 id="invitation-title">
             Trân trọng kính mời quý khách đến
             <br />
-            chung vui cùng gia đình chúng tôi
+            dự {family.ceremonyName.toLowerCase()} cùng gia đình chúng tôi
           </h2>
           <div className="families">
             <article>
@@ -167,10 +167,13 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <span>{wedding.bride.name}</span>
           </div>
           <article className="event-card" aria-labelledby="ceremony-title">
-            <h3 id="ceremony-title">Lễ thành hôn</h3>
+            <h3 id="ceremony-title">{family.ceremonyName}</h3>
             <p className="event-time">
               Vào hồi{" "}
-              <BlankValue value={wedding.ceremony.time} label="Giờ làm lễ" />
+              <BlankValue
+                value={wedding.ceremony.time}
+                label={`Giờ ${family.ceremonyName.toLowerCase()}`}
+              />
             </p>
             <time className="event-date" dateTime={wedding.ceremony.date}>
               {dateLabel}
@@ -178,55 +181,45 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <p className="event-lunar">
               Nhằm ngày {wedding.ceremony.lunarDate} âm lịch
             </p>
-            <h4>Tại {family.location.toLowerCase()}</h4>
-            <address>{family.address}</address>
-            <a
-              className="map-link"
-              href={mapsLink(family.address)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <section
+              className="banquet-details"
+              aria-labelledby="banquet-title"
             >
-              Xem chỉ đường
-              <Icon name="arrow" size={15} />
-            </a>
-          </article>
-          <article className="banquet-card" aria-labelledby="banquet-title">
-            <h3 id="banquet-title">Tiệc mừng {family.label.toLowerCase()}</h3>
-            <p>
-              Kính mời quý khách tới dự bữa tiệc thân mật cùng gia đình chúng
-              tôi
-            </p>
-            <div className="banquet-date">
-              <span>
-                Vào hồi{" "}
-                <BlankValue value={family.banquet.time} label="Giờ mời cơm" />
-              </span>
-              <span>
-                Ngày{" "}
-                <BlankValue
-                  value={displayDate(family.banquet.date)}
-                  label="Ngày mời cơm"
-                />
-              </span>
-              <span>
-                Âm lịch{" "}
-                <BlankValue
-                  value={family.banquet.lunarDate}
-                  label="Ngày âm lịch mời cơm"
-                />
-              </span>
+              <h4 id="banquet-title">Tiệc mừng {family.label.toLowerCase()}</h4>
+              <div className="banquet-date">
+                <span>
+                  Vào hồi{" "}
+                  <BlankValue value={family.banquet.time} label="Giờ mời cơm" />
+                </span>
+                <span>
+                  Ngày{" "}
+                  <BlankValue
+                    value={displayDate(family.banquet.date)}
+                    label="Ngày mời cơm"
+                  />
+                </span>
+                <span>
+                  Âm lịch{" "}
+                  <BlankValue
+                    value={family.banquet.lunarDate}
+                    label="Ngày âm lịch mời cơm"
+                  />
+                </span>
+              </div>
+            </section>
+            <div className="event-location">
+              <h4>Tại {family.location.toLowerCase()}</h4>
+              <address>{family.address}</address>
+              <a
+                className="map-link"
+                href={mapsLink(family.address)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Xem chỉ đường
+                <Icon name="arrow" size={15} />
+              </a>
             </div>
-            <h4>{family.location}</h4>
-            <address>{family.address}</address>
-            <a
-              className="text-button"
-              href={mapsLink(family.address)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Xem chỉ đường
-              <Icon name="arrow" size={15} />
-            </a>
           </article>
         </section>
         <section

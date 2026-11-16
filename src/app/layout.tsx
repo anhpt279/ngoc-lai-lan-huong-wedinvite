@@ -14,11 +14,11 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Tiến Anh & Thanh Hoa · Thiệp mời lễ thành hôn",
+    default: "Tiến Anh & Thanh Hoa · Thiệp mời lễ cưới",
     template: "%s · Tiến Anh & Thanh Hoa",
   },
   description:
-    "Trân trọng kính mời bạn chung vui trong ngày thành hôn của Phạm Tiến Anh và Nguyễn Thanh Hoa, ngày 12 tháng 12 năm 2026.",
+    "Trân trọng kính mời bạn chung vui trong ngày cưới của Phạm Tiến Anh và Nguyễn Thanh Hoa, ngày 12 tháng 12 năm 2026.",
   openGraph: {
     title: "Tiến Anh & Thanh Hoa · Chúng mình sắp cưới",
     description: "Thương mời bạn đến chung vui · 12.12.2026",
