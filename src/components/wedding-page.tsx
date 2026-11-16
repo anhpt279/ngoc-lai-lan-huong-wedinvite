@@ -98,7 +98,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <Photo
               src={wedding.photos.collage[0]}
               reveal
-              alt="Ảnh kỷ niệm của đôi mình thứ nhất"
+              alt={`Ảnh cô dâu ${wedding.bride.name}`}
               sizes="(max-width: 500px) 40vw, 200px"
             />
           </div>
@@ -106,7 +106,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <Photo
               src={wedding.photos.collage[1]}
               reveal
-              alt="Ảnh kỷ niệm của đôi mình thứ hai"
+              alt={`Ảnh chú rể ${wedding.groom.name}`}
               sizes="(max-width: 500px) 40vw, 200px"
             />
           </div>
@@ -272,14 +272,18 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             Album of love
           </h2>
           <div className="album-grid">
-            {wedding.photos.album.map((src, index) => (
+            {wedding.photos.album.map((photo, index) => (
               <Photo
-                src={src}
+                src={photo.src}
                 reveal
                 alt={`Ảnh cưới ${coupleNames} ${index + 1}`}
-                className="album-photo"
-                sizes="(max-width: 500px) 47vw, 235px"
-                key={index}
+                className={`album-photo${photo.width > photo.height ? " album-photo-landscape" : ""}`}
+                sizes={
+                  photo.width > photo.height
+                    ? "(max-width: 500px) 100vw, 500px"
+                    : "(max-width: 500px) 47vw, 235px"
+                }
+                key={photo.src}
               />
             ))}
           </div>

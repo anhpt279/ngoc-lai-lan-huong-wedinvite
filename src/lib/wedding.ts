@@ -1,3 +1,14 @@
+import heroPhoto from "../../public/images/wedding/dsc00013.jpg";
+import bridePhoto from "../../public/images/wedding/dsc00111.jpg";
+import veilPhoto from "../../public/images/wedding/dsc00163.jpg";
+import ringsPhoto from "../../public/images/wedding/dsc00251.jpg";
+import groomPhoto from "../../public/images/wedding/dsc00279.jpg";
+import mirrorPhoto from "../../public/images/wedding/dsc00387.jpg";
+import seatedPhoto from "../../public/images/wedding/dsc00497.jpg";
+import standingPhoto from "../../public/images/wedding/dsc00510.jpg";
+import traditionalLandscapePhoto from "../../public/images/wedding/dsc00563.jpg";
+import traditionalPortraitPhoto from "../../public/images/wedding/dsc00610.jpg";
+
 export type WeddingSide = "nha-trai" | "nha-gai";
 
 // Giữ chuỗi rỗng cho những thông tin chưa được gia đình cung cấp.
@@ -39,18 +50,25 @@ export const wedding = {
       banquet: { date: "", lunarDate: "", time: "" },
     },
   },
-  // Đặt ảnh trong public/images rồi điền đường dẫn, ví dụ /images/hero/cover.jpg.
   photos: {
-    hero: "",
-    collage: ["", ""],
-    banner: "",
-    groom: "",
-    bride: "",
-    album: ["", "", "", "", "", ""],
-    thankYou: "",
+    hero: heroPhoto.src,
+    collage: [bridePhoto.src, groomPhoto.src],
+    banner: traditionalLandscapePhoto.src,
+    groom: groomPhoto.src,
+    bride: bridePhoto.src,
+    album: [
+      veilPhoto,
+      ringsPhoto,
+      mirrorPhoto,
+      seatedPhoto,
+      standingPhoto,
+      traditionalPortraitPhoto,
+      traditionalLandscapePhoto,
+    ],
+    thankYou: traditionalLandscapePhoto.src,
   },
   story:
-    "Chúng mình cùng bước vào một hành trình mới, cùng sẻ chia và xây dựng tổ ấm. Trong ngày đặc biệt này, chúng mình mong được đón nhận sự hiện diện và những lời chúc yêu thương của gia đình, bạn bè.",
+    "Chúng mình sẽ cùng nhau viết tiếp một hành trình mới – nơi chúng mình sẽ cùng nắm tay nhau, vun đắp yêu thương và xây dựng một mái ấm của riêng mình. Trong ngày trọng đại này, chúng mình mong được đón nhận sự hiện diện, những nụ cười và lời chúc phúc yêu thương từ gia đình, bạn bè – những người đã luôn đồng hành và dành tình cảm cho chúng mình.",
 };
 
 export function isWeddingSide(value: unknown): value is WeddingSide {

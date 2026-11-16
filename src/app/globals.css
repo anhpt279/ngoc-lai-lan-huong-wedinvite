@@ -616,6 +616,10 @@ svg {
 .album-photo:nth-child(2n) {
   background: #e5d8d0;
 }
+.album-photo-landscape {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
 .wishes-section {
   padding: 50px 25px 55px;
 }

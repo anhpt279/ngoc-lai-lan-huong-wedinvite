@@ -191,9 +191,6 @@ export function WishBook({ side }: { side: WeddingSide }) {
               <article className="wish-card" key={wish._id}>
                 <p>{wish.message}</p>
                 <div>
-                  <span className="guest-avatar" aria-hidden="true">
-                    {Array.from(wish.name)[0]?.toUpperCase()}
-                  </span>
                   <strong>{wish.name}</strong>
                   <time dateTime={wish.createdAt}>
                     {new Date(wish.createdAt).toLocaleDateString("vi-VN", {

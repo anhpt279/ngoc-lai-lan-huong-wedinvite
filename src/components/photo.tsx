@@ -57,6 +57,7 @@ export function Photo({
           alt={alt}
           fill
           sizes={sizes}
+          quality={95}
           preload={priority}
           onError={() => setFailedSource(src)}
         />
