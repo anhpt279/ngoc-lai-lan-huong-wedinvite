@@ -87,10 +87,7 @@ export function InvitationCover({
       <div className="cover-door door-left" aria-hidden="true" />
       <div className="cover-door door-right" aria-hidden="true" />
       <div className="opening-content">
-        <p className="opening-label">Trân trọng kính mời</p>
-        <p className="opening-guest">
-          <GuestName />
-        </p>
+        <p className="opening-eyebrow">Thiệp mời cưới</p>
         <h2 id="opening-title" className="handwriting">
           {names}
         </h2>
@@ -100,6 +97,12 @@ export function InvitationCover({
           {initials[1]}
         </span>
         <p className="opening-date">{date}</p>
+        <div className="opening-recipient">
+          <p className="opening-label">Trân trọng kính mời</p>
+          <p className="opening-guest">
+            <GuestName />
+          </p>
+        </div>
         <button
           ref={button}
           type="button"
