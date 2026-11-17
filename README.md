@@ -45,6 +45,31 @@ Hai ảnh xếp nghiêng nằm trong `photos.collage`, ảnh banner `Just marrie
 
 Chạy build và deploy lại sau khi cập nhật ảnh hoặc cấu hình nội dung.
 
+## Link thiệp theo tên khách mời
+
+Thêm tên khách mời có dấu vào tham số `guest`, ví dụ:
+
+```text
+https://tien-anh-thanh-hoa-wedinvite.vercel.app/nha-trai?guest=Nguyễn%20Văn%20An
+```
+
+Tên xuất hiện trên màn mở thiệp và trong phần lời mời. Khi chuyển giữa nhà trai và nhà gái, tên vẫn được giữ nguyên. Không có tên hoặc tên chỉ gồm khoảng trắng sẽ hiển thị “Quý khách”. Link trang gốc có `?guest=...` cũng giữ tên khi chuyển đến thiệp nhà trai.
+
+Nhập danh sách vào `khach-moi-nha-trai.txt` và `khach-moi-nha-gai.txt` ở thư mục gốc, lưu UTF-8, mỗi dòng một tên. Ví dụ:
+
+```text
+Nguyễn Văn An
+Gia đình anh Tuấn & chị Hà
+```
+
+Chạy lệnh:
+
+```sh
+npm run gen guest
+```
+
+Kết quả được ghi vào `generated/khach-moi-nha-trai.txt` và `generated/khach-moi-nha-gai.txt`, mỗi dòng theo dạng `Tên khách mời: link thiệp mời`, dùng đúng đường dẫn của từng bên và domain `https://tien-anh-thanh-hoa-wedinvite.vercel.app/`. Script giữ nguyên hai danh sách đầu vào, bỏ qua dòng trống và khoảng trắng ở đầu/cuối tên; mỗi lần chạy sẽ cập nhật lại hai file kết quả. Các file đầu vào hiện để trống để bạn điền danh sách thực tế.
+
 ## Deploy lên Vercel
 
 1. Đưa dự án lên Git và import repository vào Vercel.

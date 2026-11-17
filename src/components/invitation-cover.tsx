@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icon";
+import { GuestName } from "./guest-personalization";
 
 export function InvitationCover({
   names,
@@ -87,6 +88,9 @@ export function InvitationCover({
       <div className="cover-door door-right" aria-hidden="true" />
       <div className="opening-content">
         <p className="opening-label">Trân trọng kính mời</p>
+        <p className="opening-guest">
+          <GuestName />
+        </p>
         <h2 id="opening-title" className="handwriting">
           {names}
         </h2>

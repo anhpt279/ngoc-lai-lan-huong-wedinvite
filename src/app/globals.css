@@ -410,6 +410,14 @@ svg {
   text-transform: uppercase;
   font-weight: 500;
 }
+.invitation-guest {
+  display: block;
+  margin-block: 12px;
+  font-family: var(--display);
+  font-size: clamp(22px, 6vw, 30px);
+  text-transform: none;
+  overflow-wrap: anywhere;
+}
 .families {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -899,6 +907,13 @@ textarea {
   text-transform: uppercase;
   font-size: 11px;
   letter-spacing: 0.2em;
+}
+.opening-guest {
+  margin-top: 14px;
+  font-family: var(--display);
+  font-size: clamp(22px, 6vw, 30px);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 .opening-content h2 {
   font-size: clamp(34px, 8.5vw, 48px);

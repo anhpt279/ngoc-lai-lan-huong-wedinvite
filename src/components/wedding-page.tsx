@@ -1,4 +1,3 @@
-﻿import Link from "next/link";
 import {
   wedding,
   mapsLink,
@@ -11,6 +10,7 @@ import { Photo } from "./photo";
 import { Countdown } from "./countdown";
 import { WishBook } from "./wish-book";
 import { InvitationCover } from "./invitation-cover";
+import { GuestName, SideSwitch } from "./guest-personalization";
 
 function BlankValue({ value, label }: { value: string; label: string }) {
   return (
@@ -70,21 +70,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <time dateTime={wedding.ceremony.date}>{dateLabel}</time>
           </div>
         </section>
-        <nav className="side-switch" aria-label="Chọn thiệp mời">
-          <Link
-            href="/nha-trai"
-            aria-current={side === "nha-trai" ? "page" : undefined}
-          >
-            Nhà trai
-          </Link>
-          <span aria-hidden="true">·</span>
-          <Link
-            href="/nha-gai"
-            aria-current={side === "nha-gai" ? "page" : undefined}
-          >
-            Nhà gái
-          </Link>
-        </nav>
+        <SideSwitch side={side} />
         <section
           className="countdown-section"
           aria-label={`Đếm ngược đến ${family.ceremonyName.toLowerCase()}`}
@@ -141,9 +127,11 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           aria-labelledby="invitation-title"
         >
           <h2 id="invitation-title">
-            Trân trọng kính mời quý khách đến
-            <br />
-            dự {family.ceremonyName.toLowerCase()} cùng gia đình chúng tôi
+            Trân trọng kính mời
+            <span className="invitation-guest">
+              <GuestName />
+            </span>
+            đến dự {family.ceremonyName.toLowerCase()} cùng gia đình chúng tôi
           </h2>
           <div className="families">
             {parties.map(({ person, family }) => (
