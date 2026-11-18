@@ -30,12 +30,12 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
   const coupleNames = `${first.person.shortName} & ${second.person.shortName}`;
   const coupleTitle = (
     <>
-      {first.person.shortName}
+      <span className="couple-name">{first.person.shortName}</span>
       <span className="name-heart" aria-hidden="true">
         <Icon name="heart" />
       </span>
       <span className="sr-only"> và </span>
-      {second.person.shortName}
+      <span className="couple-name">{second.person.shortName}</span>
     </>
   );
   const dateLabel = displayDate(wedding.ceremony.date).replaceAll(" / ", ".");

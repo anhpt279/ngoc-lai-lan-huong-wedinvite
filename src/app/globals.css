@@ -931,8 +931,28 @@ textarea {
   overflow-wrap: anywhere;
 }
 .opening-content h2 {
-  font-size: clamp(38px, 10vw, 52px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 0.5em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.2em;
+  font-size: clamp(30px, 9.5vw, 48px);
   margin-top: 20px;
+}
+.opening-content h2 .couple-name {
+  white-space: nowrap;
+}
+.opening-content h2 .couple-name:first-child {
+  text-align: right;
+}
+.opening-content h2 .couple-name:last-child {
+  text-align: left;
+}
+.opening-content h2 .name-heart {
+  justify-content: center;
+  margin-inline: 0;
+}
+.opening-content h2 .name-heart svg {
+  display: block;
 }
 .opening-seal {
   display: flex;
