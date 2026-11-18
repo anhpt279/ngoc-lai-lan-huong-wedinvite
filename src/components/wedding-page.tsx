@@ -1,6 +1,5 @@
 import {
   wedding,
-  mapsLink,
   displayDate,
   getWeddingParties,
   type WeddingSide,
@@ -198,7 +197,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
               <address>{family.address}</address>
               <a
                 className="map-link"
-                href={mapsLink(family.address)}
+                href={family.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
