@@ -29,9 +29,9 @@ Theo yêu cầu, `/admin` và API sửa/xóa truy cập trực tiếp, không c�
 
 ## Cập nhật thông tin và ảnh
 
-Chỉnh `src/lib/wedding.ts` để thay tên, gia đình, địa chỉ, ngày lễ, thời gian và lời nhắn trong phần `Our story`. Giờ làm lễ cùng ngày, giờ mời cơm của cả hai bên đang là chuỗi rỗng theo thông tin đã cung cấp. Giao diện giữ các dòng trống cho đến khi bạn bổ sung. Ngày dương lịch nhập theo định dạng `YYYY-MM-DD`. Ngày âm lịch và giờ là chuỗi hiển thị, ví dụ `04 / 11 / 2026`, `10 giờ 30 phút`. Đếm ngược hiển thị số ngày khi giờ lễ đang trống. Sau khi điền giờ lễ theo định dạng `HH:mm` hoặc `10 giờ 30 phút`, bốn ô ngày, giờ, phút, giây sẽ hoạt động. Màn mở thiệp xuất hiện một lần trong mỗi phiên duyệt.
+Chỉnh `src/lib/wedding.ts` để thay tên, gia đình, địa chỉ, ngày lễ, thời gian và lời nhắn trong phần `Our story`. Tiệc mừng dự kiến ngày 12/12/2026 (04/11/2026 âm lịch): nhà gái lúc 09:00, nhà trai lúc 14:00. Mỗi thiệp lấy ngày, giờ đón khách, thông tin tiệc mừng và mốc đếm ngược từ `sides[side].banquet` của bên tương ứng. Giờ làm lễ riêng chưa được cung cấp; giờ trên thiệp là giờ đón khách theo lịch tiệc mừng. Ngày dương lịch nhập theo định dạng `YYYY-MM-DD`. Ngày âm lịch và giờ là chuỗi hiển thị, ví dụ `04 / 11 / 2026`, `09:00`. Bộ đếm hiển thị đủ ngày, giờ, phút, giây theo giờ tiệc và múi giờ Việt Nam. Màn mở thiệp xuất hiện một lần trong mỗi phiên duyệt.
 
-Ngày lễ thành hôn là 12/12/2026 tại nhà trai, nhằm 04/11/2026 âm lịch. Bộ đếm tính số ngày theo múi giờ Việt Nam. Lịch tháng và ngày đánh dấu lấy từ `ceremony.date`.
+Ngày lễ thành hôn là 12/12/2026 tại nhà trai, nhằm 04/11/2026 âm lịch. Thông tin ngày lễ chung dùng `ceremony.date`; lịch hiển thị và bộ đếm của từng thiệp dùng `sides[side].banquet`.
 
 Các thư mục ảnh đã tạo sẵn.
 

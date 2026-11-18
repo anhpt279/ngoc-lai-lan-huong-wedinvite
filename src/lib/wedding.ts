@@ -39,7 +39,11 @@ export const wedding = {
       address:
         "Số nhà 237, đường Măng Non, Thôn Quỳnh Tiến, Xã Tượng Lĩnh, Tỉnh Thanh Hóa",
       province: "Thanh Hóa",
-      banquet: { date: "", lunarDate: "", time: "" },
+      banquet: {
+        date: "2026-12-12",
+        lunarDate: "04 / 11 / 2026",
+        time: "14:00",
+      },
     },
     "nha-gai": {
       label: "Nhà gái",
@@ -47,7 +51,11 @@ export const wedding = {
       location: "Tư gia nhà gái",
       address: "Xóm 3, Thôn Đình Cao, Xã Tiên Tiến, Tỉnh Hưng Yên",
       province: "Hưng Yên",
-      banquet: { date: "", lunarDate: "", time: "" },
+      banquet: {
+        date: "2026-12-12",
+        lunarDate: "04 / 11 / 2026",
+        time: "09:00",
+      },
     },
   },
   photos: {

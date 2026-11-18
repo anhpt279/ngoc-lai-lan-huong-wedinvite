@@ -25,6 +25,7 @@ function BlankValue({ value, label }: { value: string; label: string }) {
 
 export function WeddingPage({ side }: { side: WeddingSide }) {
   const family = wedding.sides[side];
+  const schedule = family.banquet;
   const parties = getWeddingParties(side);
   const [first, second] = parties;
   const coupleNames = `${first.person.shortName} & ${second.person.shortName}`;
@@ -38,7 +39,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
       <span className="couple-name">{second.person.shortName}</span>
     </>
   );
-  const dateLabel = displayDate(wedding.ceremony.date).replaceAll(" / ", ".");
+  const dateLabel = displayDate(schedule.date).replaceAll(" / ", ".");
 
   return (
     <div className="wedding-sheet">
@@ -67,23 +68,20 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
               {coupleTitle}
             </h1>
             <p>Save the date</p>
-            <time dateTime={wedding.ceremony.date}>{dateLabel}</time>
+            <time dateTime={schedule.date}>{dateLabel}</time>
           </div>
         </section>
         <SideSwitch side={side} />
         <section
           className="countdown-section"
-          aria-label={`Đếm ngược đến ${family.ceremonyName.toLowerCase()}`}
+          aria-label={`Đếm ngược đến tiệc mừng ${family.label.toLowerCase()}`}
         >
           <p>
             We will become
             <br />
             husband and wife in
           </p>
-          <Countdown
-            date={wedding.ceremony.date}
-            time={wedding.ceremony.time}
-          />
+          <Countdown date={schedule.date} time={schedule.time} />
         </section>
         <section className="scrapbook" aria-label="Ảnh kỷ niệm của đôi mình">
           <div className="paper-outline" aria-hidden="true" />
@@ -157,17 +155,17 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           <article className="event-card" aria-labelledby="ceremony-title">
             <h3 id="ceremony-title">{family.ceremonyName}</h3>
             <p className="event-time">
-              Vào hồi{" "}
+              Đón khách lúc{" "}
               <BlankValue
-                value={wedding.ceremony.time}
-                label={`Giờ ${family.ceremonyName.toLowerCase()}`}
+                value={schedule.time}
+                label={`Giờ đón khách ${family.label.toLowerCase()}`}
               />
             </p>
-            <time className="event-date" dateTime={wedding.ceremony.date}>
+            <time className="event-date" dateTime={schedule.date}>
               {dateLabel}
             </time>
             <p className="event-lunar">
-              Nhằm ngày {wedding.ceremony.lunarDate} âm lịch
+              Nhằm ngày {schedule.lunarDate} âm lịch
             </p>
             <section
               className="banquet-details"
@@ -177,19 +175,19 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
               <div className="banquet-date">
                 <span>
                   Vào hồi{" "}
-                  <BlankValue value={family.banquet.time} label="Giờ mời cơm" />
+                  <BlankValue value={schedule.time} label="Giờ mời cơm" />
                 </span>
                 <span>
                   Ngày{" "}
                   <BlankValue
-                    value={displayDate(family.banquet.date)}
+                    value={displayDate(schedule.date)}
                     label="Ngày mời cơm"
                   />
                 </span>
                 <span>
                   Âm lịch{" "}
                   <BlankValue
-                    value={family.banquet.lunarDate}
+                    value={schedule.lunarDate}
                     label="Ngày âm lịch mời cơm"
                   />
                 </span>
