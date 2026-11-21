@@ -1,13 +1,14 @@
-import heroPhoto from "../../public/images/wedding/dsc00013.jpg";
-import bridePhoto from "../../public/images/wedding/dsc00111.jpg";
-import veilPhoto from "../../public/images/wedding/dsc00163.jpg";
-import ringsPhoto from "../../public/images/wedding/dsc00251.jpg";
-import groomPhoto from "../../public/images/wedding/dsc00279.jpg";
-import mirrorPhoto from "../../public/images/wedding/dsc00387.jpg";
-import seatedPhoto from "../../public/images/wedding/dsc00497.jpg";
-import standingPhoto from "../../public/images/wedding/dsc00510.jpg";
-import traditionalLandscapePhoto from "../../public/images/wedding/dsc00563.jpg";
-import traditionalPortraitPhoto from "../../public/images/wedding/dsc00610.jpg";
+import heroPhoto from "../assett/DSC00013.jpg";
+import bridePhoto from "../assett/DSC00111.jpg";
+import veilPhoto from "../assett/DSC00163.jpg";
+import ringsPhoto from "../assett/DSC00251.jpg";
+import groomPhoto from "../assett/DSC00279.jpg";
+import mirrorPhoto from "../assett/DSC00387.jpg";
+import seatedPhoto from "../assett/DSC00497.jpg";
+import standingPhoto from "../assett/DSC00510.jpg";
+import traditionalPortraitPhoto from "../assett/DSC00576.jpg";
+import traditionalLandscapePhoto from "../assett/DSC00563.jpg";
+import traditionalFormalPhoto from "../assett/DSC00610.jpg";
 
 export type WeddingSide = "nha-trai" | "nha-gai";
 
@@ -74,6 +75,7 @@ export const wedding = {
       seatedPhoto,
       standingPhoto,
       traditionalPortraitPhoto,
+      traditionalFormalPhoto,
       traditionalLandscapePhoto,
     ],
     thankYou: traditionalLandscapePhoto.src,

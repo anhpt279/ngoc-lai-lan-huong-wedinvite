@@ -16,7 +16,7 @@ export function apiError(error: unknown) {
       { status: 400 },
     );
   return NextResponse.json(
-    { error: "Chưa thể kết nối sổ lời chúc. Vui lòng thử lại sau." },
+    { error: "Chưa thể lưu phản hồi lúc này. Vui lòng thử lại sau." },
     { status: 503 },
   );
 }
@@ -81,7 +81,10 @@ export function validateId(id: unknown): asserts id is string {
   }
 }
 
-export async function limitSubmission(request: Request) {
+export async function limitSubmission(
+  request: Request,
+  message = "Bạn đã gửi nhiều lời chúc. Hãy đợi một phút rồi thử lại nhé.",
+) {
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
   const bucket = Math.floor(Date.now() / 60000);
@@ -95,11 +98,7 @@ export async function limitSubmission(request: Request) {
     },
     { upsert: true, returnDocument: "after" },
   );
-  if (result && result.count > 5)
-    throw new ServiceError(
-      429,
-      "Bạn đã gửi nhiều lời chúc. Hãy đợi một phút rồi thử lại nhé.",
-    );
+  if (result && result.count > 5) throw new ServiceError(429, message);
 }
 
 export async function getWishPage(request: Request) {

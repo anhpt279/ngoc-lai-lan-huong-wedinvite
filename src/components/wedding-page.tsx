@@ -8,6 +8,7 @@ import { Icon } from "./icon";
 import { Photo } from "./photo";
 import { Countdown } from "./countdown";
 import { WishBook } from "./wish-book";
+import { RsvpForm } from "./rsvp-form";
 import { InvitationCover } from "./invitation-cover";
 import { GuestName, SideSwitch } from "./guest-personalization";
 
@@ -207,6 +208,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             </div>
           </article>
         </section>
+        <RsvpForm side={side} />
         <section
           className="couple-portraits"
           id="chung-minh"
@@ -297,6 +299,9 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
       <nav className="floating-nav" aria-label="Điều hướng thiệp">
         <a href="#loi-moi" aria-label="Thông tin lễ cưới">
           <Icon name="calendar" size={19} />
+        </a>
+        <a href="#tham-du" aria-label="Xác nhận tham dự">
+          <Icon name="heart" size={19} />
         </a>
         <a href="#album" aria-label="Album ảnh cưới">
           <Icon name="heart" size={19} />

@@ -11,6 +11,17 @@ export type WishRecord = {
   updatedAt?: Date;
 };
 
+export type RsvpRecord = {
+  _id: string;
+  name: string;
+  attending: boolean;
+  guestCount: number;
+  side: WeddingSide;
+  travelWithParty: boolean;
+  pickupLocation: string | null;
+  createdAt: Date;
+};
+
 type RateRecord = { _id: string; count: number; expiresAt: Date };
 const globalMongo = globalThis as typeof globalThis & {
   weddingMongo?: Promise<MongoClient>;
@@ -31,7 +42,7 @@ export async function database() {
   if (!uri)
     throw new ServiceError(
       503,
-      "Sổ lời chúc hiện chưa mở. Bạn vui lòng quay lại sau nhé.",
+      "Hệ thống lưu lời chúc và xác nhận tham dự hiện chưa mở. Bạn vui lòng quay lại sau nhé.",
     );
   if (!globalMongo.weddingMongo) {
     const client = new MongoClient(uri, {
@@ -49,6 +60,7 @@ export async function database() {
   if (!globalMongo.weddingIndexes) {
     globalMongo.weddingIndexes = Promise.all([
       db.collection("wishes").createIndex({ createdAt: -1, _id: -1 }),
+      db.collection("rsvps").createIndex({ side: 1, createdAt: -1 }),
       db
         .collection("wishRateLimits")
         .createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 }),
@@ -60,6 +72,7 @@ export async function database() {
   await globalMongo.weddingIndexes;
   return {
     wishes: db.collection<WishRecord>("wishes"),
+    rsvps: db.collection<RsvpRecord>("rsvps"),
     rateLimits: db.collection<RateRecord>("wishRateLimits"),
   };
 }

@@ -212,6 +212,47 @@ export function AdminDashboard() {
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [exporting, setExporting] = useState(false);
+  const [exportError, setExportError] = useState("");
+
+  async function exportRsvps() {
+    if (exporting) return;
+    setExporting(true);
+    setExportError("");
+    try {
+      const response = await fetch("/api/admin/rsvps/export", {
+        cache: "no-store",
+      });
+      if (!response.ok) {
+        const data: unknown = await response.json().catch(() => null);
+        const message =
+          data &&
+          typeof data === "object" &&
+          "error" in data &&
+          typeof data.error === "string"
+            ? data.error
+            : "Chưa thể xuất danh sách xác nhận tham dự.";
+        throw new Error(
+          message,
+        );
+      }
+      const file = await response.blob();
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "danh-sach-tham-du.xls";
+      document.body.append(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setNotice("Đã tải danh sách xác nhận tham dự.");
+    } catch (error) {
+      setExportError((error as Error).message);
+    } finally {
+      setExporting(false);
+    }
+  }
+
   const load = useCallback(async (next?: string) => {
     setBusy(true);
     setError("");
@@ -251,6 +292,13 @@ export function AdminDashboard() {
         <div className="admin-actions">
           <button
             className="button secondary"
+            disabled={exporting}
+            onClick={() => void exportRsvps()}
+          >
+            {exporting ? "Đang xuất…" : "Xuất danh sách tham dự"}
+          </button>
+          <button
+            className="button secondary"
             disabled={busy}
             onClick={() => {
               setNotice("");
@@ -267,6 +315,11 @@ export function AdminDashboard() {
       {notice && (
         <p className="admin-status" role="status">
           {notice}
+        </p>
+      )}
+      {exportError && (
+        <p className="feedback error" role="alert">
+          {exportError}
         </p>
       )}
       {error && (
