@@ -1,7 +1,14 @@
 import type { CSSProperties } from "react";
 
 type IconName =
-  "arrow" | "heart" | "pin" | "calendar" | "clock" | "send" | "chevron";
+  | "arrow"
+  | "heart"
+  | "pin"
+  | "calendar"
+  | "clock"
+  | "send"
+  | "chevron"
+  | "image";
 const paths: Record<IconName, string> = {
   arrow: "M4 12h16m-6-6 6 6-6 6",
   heart:
@@ -12,6 +19,7 @@ const paths: Record<IconName, string> = {
   clock: "M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Z",
   send: "m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13",
   chevron: "m6 9 6 6 6-6",
+  image: "M3 3h18v18H3zM3 15l5-5 4 4 3-3 6 6M8.5 8.5h.01",
 };
 
 export function Icon({

@@ -303,7 +303,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           <Icon name="heart" size={19} />
         </a>
         <a href="#album" aria-label="Album ảnh cưới">
-          <Icon name="heart" size={19} />
+          <Icon name="image" size={19} />
         </a>
         <a href="#loi-chuc" aria-label="Gửi lời chúc">
           <Icon name="send" size={19} />
