@@ -1,13 +1,21 @@
 import heroPhoto from "../assett/DSC00013.jpg";
+import couplePortraitPhoto from "../assett/DSC00020.jpg";
 import bridePhoto from "../assett/DSC00111.jpg";
 import veilPhoto from "../assett/DSC00163.jpg";
+import storyMomentPhoto from "../assett/DSC00193.jpg";
+import dancePhoto from "../assett/DSC00203.jpg";
 import ringsPhoto from "../assett/DSC00251.jpg";
 import groomPhoto from "../assett/DSC00279.jpg";
-import mirrorPhoto from "../assett/DSC00387.jpg";
+import groomAndBridePhoto from "../assett/DSC00380.jpg";
+import curtainPortraitPhoto from "../assett/DSC00358.jpg";
+import kissPhoto from "../assett/DSC00387.jpg";
+import veilPortraitPhoto from "../assett/DSC00432.jpg";
 import seatedPhoto from "../assett/DSC00497.jpg";
 import standingPhoto from "../assett/DSC00510.jpg";
+import playfulPhoto from "../assett/DSC00535.jpg";
+import ribbonPhoto from "../assett/DSC00546.jpg";
+import celebrationPhoto from "../assett/DSC00563.jpg";
 import traditionalPortraitPhoto from "../assett/DSC00576.jpg";
-import traditionalLandscapePhoto from "../assett/DSC00563.jpg";
 import traditionalFormalPhoto from "../assett/DSC00610.jpg";
 
 export type WeddingSide = "nha-trai" | "nha-gai";
@@ -64,21 +72,25 @@ export const wedding = {
   },
   photos: {
     hero: heroPhoto.src,
-    collage: [bridePhoto.src, groomPhoto.src],
-    banner: traditionalLandscapePhoto.src,
+    collage: [dancePhoto.src, storyMomentPhoto.src],
+    banner: groomAndBridePhoto.src,
     groom: groomPhoto.src,
     bride: bridePhoto.src,
     album: [
       veilPhoto,
       ringsPhoto,
-      mirrorPhoto,
+      couplePortraitPhoto,
+      curtainPortraitPhoto,
+      kissPhoto,
+      veilPortraitPhoto,
       seatedPhoto,
       standingPhoto,
+      playfulPhoto,
+      ribbonPhoto,
       traditionalPortraitPhoto,
       traditionalFormalPhoto,
-      traditionalLandscapePhoto,
     ],
-    thankYou: traditionalLandscapePhoto.src,
+    thankYou: celebrationPhoto.src,
   },
   story:
     "Chúng mình sẽ cùng nhau viết tiếp một hành trình mới – nơi chúng mình sẽ cùng nắm tay nhau, vun đắp yêu thương và xây dựng một mái ấm của riêng mình. Trong ngày trọng đại này, chúng mình mong được đón nhận sự hiện diện, những nụ cười và lời chúc phúc yêu thương từ gia đình, bạn bè – những người đã luôn đồng hành và dành tình cảm cho chúng mình.",

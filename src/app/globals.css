@@ -564,7 +564,7 @@ svg {
 }
 .portrait-photo {
   width: 100%;
-  aspect-ratio: 227 / 273;
+  aspect-ratio: 2 / 3;
   border: 8px solid white;
   box-shadow: 0 2px 9px #3b16242b;
 }

@@ -37,6 +37,8 @@ Ngày lễ thành hôn là 12/12/2026 tại nhà trai, nhằm 04/11/2026 âm l�
 
 Ảnh cưới gốc được quản lý tập trung trong `src/assett/`; ánh xạ ảnh bìa, ảnh chân dung, banner và thứ tự album nằm trong `photos` ở `src/lib/wedding.ts`. Cập nhật đường dẫn/import ở đó khi thay hoặc sắp xếp ảnh. Các bản sao ảnh đã nén trong `public/images/wedding/` đã được gỡ để tránh duy trì hai bộ ảnh trùng nhau. Ảnh dùng `object-fit: cover`; có thể điều chỉnh `object-position` trong CSS nếu cần thay điểm lấy nét.
 
+Ảnh chân dung trong album và phần giới thiệu cô dâu/chú rể giữ khung dọc 2:3 gần với ảnh gốc; hai ảnh ngang được dành cho banner và phần cảm ơn để hạn chế cắt ảnh. Album ưu tiên các khoảnh khắc khác nhau giữa ảnh cưới váy trắng, ảnh sân khấu xanh và trang phục truyền thống; không cần đưa mọi ảnh trong `src/assett/` lên thiệp.
+
 Chạy build và deploy lại sau khi cập nhật ảnh hoặc cấu hình nội dung.
 
 ## Link thiệp theo tên khách mời
