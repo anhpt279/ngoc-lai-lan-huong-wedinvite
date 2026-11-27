@@ -10,7 +10,7 @@ import { Countdown } from "./countdown";
 import { WishBook } from "./wish-book";
 import { RsvpForm } from "./rsvp-form";
 import { InvitationCover } from "./invitation-cover";
-import { GuestName, SideSwitch } from "./guest-personalization";
+import { GuestName } from "./guest-personalization";
 
 function BlankValue({ value, label }: { value: string; label: string }) {
   return (
@@ -71,7 +71,6 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <time dateTime={schedule.date}>{dateLabel}</time>
           </div>
         </section>
-        <SideSwitch side={side} />
         <section
           className="countdown-section"
           aria-label={`Đếm ngược đến tiệc mừng ${family.label.toLowerCase()}`}
