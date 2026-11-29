@@ -1,13 +1,13 @@
 import heroPhoto from "../assett/DSC00013.jpg";
-import couplePortraitPhoto from "../assett/DSC00020.jpg";
+import couplePortraitPhoto from "../assett/DSC00251.jpg";
 import bridePhoto from "../assett/DSC00111.jpg";
 import veilPhoto from "../assett/DSC00163.jpg";
-import storyMomentPhoto from "../assett/DSC00193.jpg";
+import storyMomentPhoto from "../assett/DSC00020.jpg";
 import dancePhoto from "../assett/DSC00203.jpg";
-import ringsPhoto from "../assett/DSC00251.jpg";
+import ringsPhoto from "../assett/DSC00158.jpg";
 import groomPhoto from "../assett/DSC00279.jpg";
 import groomAndBridePhoto from "../assett/DSC00380.jpg";
-import curtainPortraitPhoto from "../assett/DSC00358.jpg";
+import curtainPortraitPhoto from "../assett/DSC00087.jpg";
 import kissPhoto from "../assett/DSC00387.jpg";
 import veilPortraitPhoto from "../assett/DSC00432.jpg";
 import seatedPhoto from "../assett/DSC00497.jpg";
@@ -81,11 +81,11 @@ export const wedding = {
       ringsPhoto,
       couplePortraitPhoto,
       curtainPortraitPhoto,
-      kissPhoto,
-      veilPortraitPhoto,
-      seatedPhoto,
+      // veilPortraitPhoto,
       standingPhoto,
-      playfulPhoto,
+      seatedPhoto,
+      kissPhoto,
+      // playfulPhoto,
       ribbonPhoto,
       traditionalPortraitPhoto,
       traditionalFormalPhoto,
