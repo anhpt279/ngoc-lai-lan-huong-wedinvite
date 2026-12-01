@@ -17,6 +17,8 @@ import ribbonPhoto from "../assett/DSC00546.jpg";
 import celebrationPhoto from "../assett/DSC00563.jpg";
 import traditionalPortraitPhoto from "../assett/DSC00576.jpg";
 import traditionalFormalPhoto from "../assett/DSC00610.jpg";
+import groomQrPhoto from "../assett/qr_chu_re.jpg";
+import brideQrPhoto from "../assett/qr_co_dau.jpg";
 
 export type WeddingSide = "nha-trai" | "nha-gai";
 
@@ -91,6 +93,7 @@ export const wedding = {
       traditionalFormalPhoto,
     ],
     thankYou: celebrationPhoto.src,
+    giftQr: [groomQrPhoto.src, brideQrPhoto.src],
   },
   story:
     "Chúng mình sẽ cùng nhau viết tiếp một hành trình mới – nơi chúng mình sẽ cùng nắm tay nhau, vun đắp yêu thương và xây dựng một mái ấm của riêng mình. Trong ngày trọng đại này, chúng mình mong được đón nhận sự hiện diện, những nụ cười và lời chúc phúc yêu thương từ gia đình, bạn bè – những người đã luôn đồng hành và dành tình cảm cho chúng mình.",

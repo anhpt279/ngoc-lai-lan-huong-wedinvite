@@ -11,6 +11,7 @@ import { WishBook } from "./wish-book";
 import { RsvpForm } from "./rsvp-form";
 import { InvitationCover } from "./invitation-cover";
 import { GuestName } from "./guest-personalization";
+import { GiftBox } from "./gift-box";
 
 function BlankValue({ value, label }: { value: string; label: string }) {
   return (
@@ -275,6 +276,12 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           </div>
         </section>
         <WishBook side={side} />
+        <GiftBox
+          groomName={wedding.groom.name}
+          brideName={wedding.bride.name}
+          groomQr={wedding.photos.giftQr[0]}
+          brideQr={wedding.photos.giftQr[1]}
+        />
         <section className="thank-you" aria-labelledby="thanks-title">
           <Photo
             src={wedding.photos.thankYou}
