@@ -12,6 +12,7 @@ import { RsvpForm } from "./rsvp-form";
 import { InvitationCover } from "./invitation-cover";
 import { GuestName } from "./guest-personalization";
 import { GiftBox } from "./gift-box";
+import { MusicToggle } from "./music-toggle";
 
 function BlankValue({ value, label }: { value: string; label: string }) {
   return (
@@ -302,20 +303,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
           </div>
         </section>
       </main>
-      <nav className="floating-nav" aria-label="Điều hướng thiệp">
-        <a href="#loi-moi" aria-label="Thông tin lễ cưới">
-          <Icon name="calendar" size={19} />
-        </a>
-        <a href="#tham-du" aria-label="Xác nhận tham dự">
-          <Icon name="heart" size={19} />
-        </a>
-        <a href="#album" aria-label="Album ảnh cưới">
-          <Icon name="image" size={19} />
-        </a>
-        <a href="#loi-chuc" aria-label="Gửi lời chúc">
-          <Icon name="send" size={19} />
-        </a>
-      </nav>
+      <MusicToggle />
     </div>
   );
 }

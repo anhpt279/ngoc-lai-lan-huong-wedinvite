@@ -3,6 +3,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "./icon";
 import { GuestName } from "./guest-personalization";
+import {
+  isAutoplayBlockedError,
+  pauseWeddingMusic,
+  playWeddingMusic,
+} from "@/lib/wedding-music";
+import { INVITATION_OPENED_KEY } from "@/lib/invitation-state";
 
 export function InvitationCover({
   names,
@@ -15,25 +21,30 @@ export function InvitationCover({
 }) {
   const [phase, setPhase] = useState<"closed" | "opening" | "open">("closed");
   const button = useRef<HTMLButtonElement>(null);
-  const audio = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    return () => audio.current?.pause();
+    return () => pauseWeddingMusic();
   }, []);
 
   useEffect(() => {
-    if (window.location.hash) {
+    let alreadyOpened = false;
+    try {
+      alreadyOpened =
+        sessionStorage.getItem(INVITATION_OPENED_KEY) === "true";
+    } catch (error) {
+      console.error("Không thể đọc trạng thái mở thiệp.", error);
+    }
+
+    if (alreadyOpened) {
       setPhase("open");
+      void playWeddingMusic().catch((error: unknown) => {
+        if (!isAutoplayBlockedError(error)) {
+          console.error("Không thể tự phát nhạc thiệp cưới.", error);
+        }
+      });
       return;
     }
-    try {
-      if (sessionStorage.getItem("wedding-invitation-opened")) {
-        setPhase("open");
-        return;
-      }
-    } catch {
-      /* Thiệp vẫn mở được khi trình duyệt chặn lưu trữ. */
-    }
+
     button.current?.focus();
   }, []);
 
@@ -57,14 +68,15 @@ export function InvitationCover({
 
   function open() {
     if (phase !== "closed") return;
-    audio.current ??= new Audio("/audio.mp3");
-    void audio.current.play().catch((error: unknown) => {
-      console.error("Không thể phát nhạc thiệp cưới.", error);
+    void playWeddingMusic().catch((error: unknown) => {
+      if (!isAutoplayBlockedError(error)) {
+        console.error("Không thể phát nhạc thiệp cưới.", error);
+      }
     });
     try {
-      sessionStorage.setItem("wedding-invitation-opened", "true");
-    } catch {
-      /* Lưu trạng thái mở là tùy chọn. */
+      sessionStorage.setItem(INVITATION_OPENED_KEY, "true");
+    } catch (error) {
+      console.error("Không thể lưu trạng thái mở thiệp.", error);
     }
     setPhase("opening");
   }

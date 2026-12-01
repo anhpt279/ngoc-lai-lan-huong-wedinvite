@@ -68,7 +68,7 @@ export const wedding = {
       banquet: {
         date: "2026-12-12",
         lunarDate: "04 / 11 / 2026",
-        time: "09:00",
+        time: "08:00",
       },
     },
   },

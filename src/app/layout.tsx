@@ -5,6 +5,7 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
+import { INVITATION_OPENED_KEY } from "@/lib/invitation-state";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -38,7 +39,18 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi">
+    <html lang="vi" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              if (sessionStorage.getItem(${JSON.stringify(INVITATION_OPENED_KEY)}) === "true") {
+                document.documentElement.dataset.invitationOpened = "true";
+              }
+            } catch {}`,
+          }}
+        />
+      </head>
       <body>
         <a className="skip-link" href="#main">
           Đến nội dung chính
