@@ -124,13 +124,7 @@ export function GiftBox({
               src="/images/giftbox/song_hy_red.webp"
             />
           </span>
-          <span className="gift-hint">
-            {stage === "closed"
-              ? "Nhấn để mở"
-              : stage === "untying"
-                ? "Đang tháo dây..."
-                : "Đang mở hộp..."}
-          </span>
+          <span className="gift-hint">Nhấn để mở</span>
         </span>
       </button>
 
