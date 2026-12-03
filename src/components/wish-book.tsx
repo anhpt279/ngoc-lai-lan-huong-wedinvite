@@ -11,7 +11,13 @@ import { readResponse, type Wish, type WishPage } from "@/lib/wishes";
 import type { WeddingSide } from "@/lib/wedding";
 import { Icon } from "./icon";
 
-export function WishBook({ side }: { side: WeddingSide }) {
+export function WishBook({
+  side,
+  jp = false,
+}: {
+  side: WeddingSide;
+  jp?: boolean;
+}) {
   const container = useRef<HTMLElement>(null);
   const requestId = useRef<string | null>(null);
   const mutationVersion = useRef(0);
@@ -46,7 +52,11 @@ export function WishBook({ side }: { side: WeddingSide }) {
       setCursor(data.nextCursor);
     } catch (error) {
       if (version === mutationVersion.current)
-        setLoadError((error as Error).message);
+        setLoadError(
+          jp
+            ? "メッセージを読み込めませんでした。時間をおいてもう一度お試しください。"
+            : (error as Error).message,
+        );
     } finally {
       setLoading(false);
     }
@@ -93,11 +103,19 @@ export function WishBook({ side }: { side: WeddingSide }) {
       ]);
       setLoadError("");
       setSuccess(true);
-      setFeedback("Cảm ơn bạn! Lời chúc đã được gửi đến chúng mình.");
+      setFeedback(
+        jp
+          ? "ありがとうございます。お祝いのメッセージを受け付けました。"
+          : "Cảm ơn bạn! Lời chúc đã được gửi đến chúng mình.",
+      );
       requestId.current = null;
       form.reset();
     } catch (error) {
-      setFeedback((error as Error).message);
+      setFeedback(
+        jp
+          ? "送信できませんでした。入力内容をご確認のうえ、もう一度お試しください。"
+          : (error as Error).message,
+      );
     } finally {
       setSending(false);
     }
@@ -111,46 +129,70 @@ export function WishBook({ side }: { side: WeddingSide }) {
       aria-labelledby="wishes-title"
     >
       <div className="section-heading">
-        <span className="eyebrow">Gửi một chút yêu thương</span>
+        <span className="eyebrow">
+          {jp ? "祝福のメッセージをお寄せください" : "Gửi một chút yêu thương"}
+        </span>
         <h2 id="wishes-title">
-          Lời chúc <em>cho chúng mình</em>
+          {jp ? (
+            "お祝いのメッセージ"
+          ) : (
+            <>
+              Lời chúc <em>cho chúng mình</em>
+            </>
+          )}
         </h2>
-        <p>Ngày vui sẽ trọn vẹn hơn với những lời yêu thương từ bạn.</p>
+        <p>
+          {jp
+            ? "皆さまからのお祝いの言葉が、私たちの喜びをさらに大きくしてくれます。"
+            : "Ngày vui sẽ trọn vẹn hơn với những lời yêu thương từ bạn."}
+        </p>
       </div>
       <div className="wish-layout">
         <form className="wish-form" onSubmit={submit}>
           <span className="form-heart">
             <Icon name="heart" size={25} />
           </span>
-          <h3>Gửi lời chúc</h3>
-          <label htmlFor="guest-name">Tên của bạn</label>
+          <h3>{jp ? "メッセージを送る" : "Gửi lời chúc"}</h3>
+          <label htmlFor="guest-name">{jp ? "お名前" : "Tên của bạn"}</label>
           <input
             id="guest-name"
             name="name"
             required
             maxLength={80}
             autoComplete="name"
-            placeholder="Để chúng mình biết bạn là ai nhé"
+            placeholder={
+              jp ? "お名前をご入力ください" : "Để chúng mình biết bạn là ai nhé"
+            }
             disabled={sending}
             onChange={() => {
               requestId.current = null;
             }}
           />
-          <label htmlFor="guest-message">Lời nhắn yêu thương</label>
+          <label htmlFor="guest-message">
+            {jp ? "お祝いのメッセージ" : "Lời nhắn yêu thương"}
+          </label>
           <textarea
             id="guest-message"
             name="message"
             required
             maxLength={1000}
             rows={5}
-            placeholder="Viết lời chúc của bạn tại đây…"
+            placeholder={
+              jp ? "メッセージをご記入ください…" : "Viết lời chúc của bạn tại đây…"
+            }
             disabled={sending}
             onChange={() => {
               requestId.current = null;
             }}
           />
           <button className="button primary" disabled={sending} type="submit">
-            {sending ? "Đang gửi…" : "Gửi lời chúc"}
+            {sending
+              ? jp
+                ? "送信中…"
+                : "Đang gửi…"
+              : jp
+                ? "メッセージを送信"
+                : "Gửi lời chúc"}
             <Icon name="send" size={17} />
           </button>
           {feedback && (
@@ -164,15 +206,19 @@ export function WishBook({ side }: { side: WeddingSide }) {
         </form>
         <div className="wish-messages" aria-busy={loading}>
           <div className="messages-heading">
-            <h3>Những lời yêu thương</h3>
+            <h3>{jp ? "皆さまからのお祝い" : "Những lời yêu thương"}</h3>
             <Icon name="heart" size={20} />
           </div>
           {loading && wishes.length === 0 && (
-            <p className="empty-state">Đang mở sổ lời chúc…</p>
+            <p className="empty-state">
+              {jp ? "メッセージを読み込んでいます…" : "Đang mở sổ lời chúc…"}
+            </p>
           )}
           {!loading && !loadError && wishes.length === 0 && (
             <p className="empty-state">
-              Một trang mới đang chờ lời chúc đầu tiên từ bạn.
+              {jp
+                ? "最初のお祝いメッセージをお待ちしています。"
+                : "Một trang mới đang chờ lời chúc đầu tiên từ bạn."}
             </p>
           )}
           {loadError && (
@@ -182,7 +228,7 @@ export function WishBook({ side }: { side: WeddingSide }) {
                 className="text-button"
                 onClick={() => void load(cursor || undefined)}
               >
-                Thử lại <Icon name="arrow" size={16} />
+                {jp ? "再試行" : "Thử lại"} <Icon name="arrow" size={16} />
               </button>
             </div>
           )}
@@ -193,12 +239,15 @@ export function WishBook({ side }: { side: WeddingSide }) {
                 <div>
                   <strong>{wish.name}</strong>
                   <time dateTime={wish.createdAt}>
-                    {new Date(wish.createdAt).toLocaleDateString("vi-VN", {
-                      timeZone: "Asia/Ho_Chi_Minh",
-                      day: "2-digit",
-                      month: "2-digit",
-                      year: "numeric",
-                    })}
+                    {new Date(wish.createdAt).toLocaleDateString(
+                      jp ? "ja-JP" : "vi-VN",
+                      {
+                        timeZone: "Asia/Ho_Chi_Minh",
+                        day: "2-digit",
+                        month: "2-digit",
+                        year: "numeric",
+                      },
+                    )}
                   </time>
                 </div>
               </article>
@@ -210,7 +259,13 @@ export function WishBook({ side }: { side: WeddingSide }) {
               disabled={loading}
               onClick={() => void load(cursor)}
             >
-              {loading ? "Đang tải…" : "Xem thêm lời chúc"}
+              {loading
+                ? jp
+                  ? "読み込み中…"
+                  : "Đang tải…"
+                : jp
+                  ? "もっと見る"
+                  : "Xem thêm lời chúc"}
               <Icon name="chevron" size={16} />
             </button>
           )}

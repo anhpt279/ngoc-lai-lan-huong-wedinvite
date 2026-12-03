@@ -9,7 +9,7 @@ import {
   subscribeToWeddingMusic,
 } from "@/lib/wedding-music";
 
-export function MusicToggle() {
+export function MusicToggle({ jp = false }: { jp?: boolean }) {
   const musicPlaying = useSyncExternalStore(
     subscribeToWeddingMusic,
     getWeddingMusicSnapshot,
@@ -32,7 +32,15 @@ export function MusicToggle() {
     <button
       type="button"
       className="floating-music-toggle"
-      aria-label={musicPlaying ? "Tắt nhạc" : "Bật nhạc"}
+      aria-label={
+        musicPlaying
+          ? jp
+            ? "音楽を停止"
+            : "Tắt nhạc"
+          : jp
+            ? "音楽を再生"
+            : "Bật nhạc"
+      }
       aria-pressed={musicPlaying}
       onClick={toggleMusic}
     >

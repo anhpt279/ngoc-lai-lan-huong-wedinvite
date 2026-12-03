@@ -17,6 +17,7 @@ type GiftBoxProps = {
   brideName: string;
   groomQr: string;
   brideQr: string;
+  jp: boolean;
 };
 
 export function GiftBox({
@@ -24,6 +25,7 @@ export function GiftBox({
   brideName,
   groomQr,
   brideQr,
+  jp,
 }: GiftBoxProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -63,7 +65,7 @@ export function GiftBox({
 
   const qrCards = [
     {
-      title: `Chú Rể - ${groomName}`,
+      title: `${jp ? "新郎" : "Chú Rể"} - ${groomName}`,
       src: groomQr,
       name: groomName,
       bank: "TPBANK",
@@ -71,7 +73,7 @@ export function GiftBox({
       accountName: "PHAM TIEN ANH",
     },
     {
-      title: `Cô Dâu - ${brideName}`,
+      title: `${jp ? "新婦" : "Cô Dâu"} - ${brideName}`,
       src: brideQr,
       name: brideName,
       bank: "TECHCOMBANK",
@@ -82,11 +84,11 @@ export function GiftBox({
 
   return (
     <section className="gift-section" aria-labelledby="gift-title">
-      <h2 id="gift-title">Hộp Quà Mừng</h2>
+      <h2 id="gift-title">{jp ? "ご祝儀のご案内" : "Hộp Quà Mừng"}</h2>
       <button
         type="button"
         className={`gift-trigger${stage !== "closed" ? ` gift-trigger-${stage}` : ""}`}
-        aria-label="Mở hộp mừng cưới"
+        aria-label={jp ? "ご祝儀の案内を開く" : "Mở hộp mừng cưới"}
         aria-busy={stage !== "closed"}
         disabled={stage !== "closed"}
         onClick={openGift}
@@ -124,18 +126,18 @@ export function GiftBox({
               src="/images/giftbox/song_hy_red.webp"
             />
           </span>
-          <span className="gift-hint">Nhấn để mở</span>
+          <span className="gift-hint">{jp ? "タップして開く" : "Nhấn để mở"}</span>
         </span>
       </button>
 
       <dialog ref={dialogRef} className="gift-dialog">
         <div className="gift-modal">
           <div className="gift-modal-header">
-            <h2>Hộp Quà Mừng</h2>
+            <h2>{jp ? "ご祝儀のご案内" : "Hộp Quà Mừng"}</h2>
             <button
               type="button"
               className="gift-close"
-              aria-label="Đóng"
+              aria-label={jp ? "閉じる" : "Đóng"}
               onClick={() => {
                 if (timerRef.current) clearTimeout(timerRef.current);
                 dialogRef.current?.close();
@@ -148,7 +150,10 @@ export function GiftBox({
             {qrCards.map((card) => (
               <article className="gift-qr-card" key={card.title}>
                 <h3>{card.title}</h3>
-                <img src={card.src} alt={`QR ${card.title}`} />
+                <img
+                  src={card.src}
+                  alt={jp ? `${card.title}のQRコード` : `QR ${card.title}`}
+                />
                 <div className="gift-bank-info">
                   <p>{card.bank}</p>
                   <p>{card.account}</p>
@@ -157,7 +162,7 @@ export function GiftBox({
                   type="button"
                   onClick={() => downloadQr(card.src, card.name)}
                 >
-                  Lưu QR
+                  {jp ? "QRコードを保存" : "Lưu QR"}
                 </button>
               </article>
             ))}
@@ -166,7 +171,7 @@ export function GiftBox({
         <button
           type="button"
           className="gift-dialog-backdrop"
-          aria-label="Đóng hộp quà"
+          aria-label={jp ? "ご祝儀の案内を閉じる" : "Đóng hộp quà"}
           onClick={() => {
             if (timerRef.current) clearTimeout(timerRef.current);
             dialogRef.current?.close();

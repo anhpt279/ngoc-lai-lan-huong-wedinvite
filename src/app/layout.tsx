@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/lora";
 import "@fontsource-variable/playfair-display";
@@ -6,6 +7,7 @@ import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
 import { INVITATION_OPENED_KEY } from "@/lib/invitation-state";
+import { DocumentLanguage } from "@/components/document-language";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -43,7 +45,9 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try {
+            __html: `document.documentElement.lang =
+              new URLSearchParams(location.search).get("jp") === "true" ? "ja" : "vi";
+            try {
               if (sessionStorage.getItem(${JSON.stringify(INVITATION_OPENED_KEY)}) === "true") {
                 document.documentElement.dataset.invitationOpened = "true";
               }
@@ -52,7 +56,10 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <a className="skip-link" href="#main">
+        <Suspense fallback={null}>
+          <DocumentLanguage />
+        </Suspense>
+        <a className="skip-link" id="skip-link" href="#main">
           Đến nội dung chính
         </a>
         {children}

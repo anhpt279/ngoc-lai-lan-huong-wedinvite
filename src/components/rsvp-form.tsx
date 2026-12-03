@@ -8,7 +8,13 @@ import { Icon } from "./icon";
 const bridePickup = "CMC 11 Duy Tân - Cầu Giấy";
 const groomPickups = ["HUD Thanh Xuân", "Vinhomes West Point Đỗ Đức Dục"];
 
-export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
+export function RsvpForm({
+  side: initialSide,
+  jp = false,
+}: {
+  side: WeddingSide;
+  jp?: boolean;
+}) {
   const [name, setName] = useState("");
   const [side, setSide] = useState(initialSide);
   const [attending, setAttending] = useState(true);
@@ -50,11 +56,19 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
         }),
       }).then(readResponse<{ success: boolean }>);
       setSuccess(true);
-      setFeedback("Cảm ơn bạn đã phản hồi. Chúng mình đã lưu xác nhận!");
+      setFeedback(
+        jp
+          ? "ご回答ありがとうございます。出欠のご連絡を受け付けました。"
+          : "Cảm ơn bạn đã phản hồi. Chúng mình đã lưu xác nhận!",
+      );
       setName("");
       requestId.current = null;
     } catch (error) {
-      setFeedback((error as Error).message);
+      setFeedback(
+        jp
+          ? "送信できませんでした。入力内容をご確認のうえ、もう一度お試しください。"
+          : (error as Error).message,
+      );
     } finally {
       setSending(false);
     }
@@ -67,16 +81,24 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
       aria-labelledby="rsvp-title"
     >
       <div className="section-heading">
-        <span className="eyebrow">Ngày vui của chúng mình</span>
-        <h2 id="rsvp-title">Tham dự cùng chúng mình</h2>
-        <p>Bạn vui lòng xác nhận để chúng mình chuẩn bị chu đáo hơn nhé.</p>
+        <span className="eyebrow">
+          {jp ? "私たちの大切な日" : "Ngày vui của chúng mình"}
+        </span>
+        <h2 id="rsvp-title">
+          {jp ? "ご出席について" : "Tham dự cùng chúng mình"}
+        </h2>
+        <p>
+          {jp
+            ? "準備の都合上、ご出欠をお知らせいただけますと幸いです。"
+            : "Bạn vui lòng xác nhận để chúng mình chuẩn bị chu đáo hơn nhé."}
+        </p>
       </div>
       <form className="wish-form rsvp-form" onSubmit={submit}>
         <span className="form-heart" aria-hidden="true">
           <Icon name="heart" size={25} />
         </span>
-        <h3>Xác nhận tham dự</h3>
-        <label htmlFor="rsvp-name">Tên khách mời</label>
+        <h3>{jp ? "出欠のご回答" : "Xác nhận tham dự"}</h3>
+        <label htmlFor="rsvp-name">{jp ? "お名前" : "Tên khách mời"}</label>
         <input
           id="rsvp-name"
           name="name"
@@ -85,13 +107,15 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
           required
           value={name}
           disabled={sending}
-          placeholder="Tên của bạn"
+          placeholder={jp ? "お名前をご入力ください" : "Tên của bạn"}
           onChange={(event) => {
             setName(event.target.value);
             requestId.current = null;
           }}
         />
-        <label htmlFor="rsvp-side">Bạn là khách mời của</label>
+        <label htmlFor="rsvp-side">
+          {jp ? "ご招待元" : "Bạn là khách mời của"}
+        </label>
         <select
           id="rsvp-side"
           value={side}
@@ -101,12 +125,12 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
               changeSide(event.target.value);
           }}
         >
-          <option value="nha-trai">Nhà trai</option>
-          <option value="nha-gai">Nhà gái</option>
+          <option value="nha-trai">{jp ? "新郎側" : "Nhà trai"}</option>
+          <option value="nha-gai">{jp ? "新婦側" : "Nhà gái"}</option>
         </select>
 
         <fieldset className="rsvp-choice">
-          <legend>Bạn có tham dự không?</legend>
+          <legend>{jp ? "ご出席いただけますか？" : "Bạn có tham dự không?"}</legend>
           <div className="rsvp-options">
             <label>
               <input
@@ -119,7 +143,7 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
                   requestId.current = null;
                 }}
               />
-              Có, mình sẽ tham dự
+              {jp ? "はい、出席します" : "Có, mình sẽ tham dự"}
             </label>
             <label>
               <input
@@ -133,14 +157,16 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
                   requestId.current = null;
                 }}
               />
-              Tiếc quá, mình bận mất rồi !
+              {jp ? "申し訳ありませんが、欠席します" : "Tiếc quá, mình bận mất rồi !"}
             </label>
           </div>
         </fieldset>
 
         {attending && (
           <>
-            <label htmlFor="rsvp-count">Số người tham dự (tính cả bạn)</label>
+            <label htmlFor="rsvp-count">
+              {jp ? "出席人数（ご本人を含む）" : "Số người tham dự (tính cả bạn)"}
+            </label>
             <input
               id="rsvp-count"
               type="number"
@@ -165,11 +191,11 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
                   requestId.current = null;
                 }}
               />
-              Di chuyển cùng đoàn
+              {jp ? "送迎バスを利用する" : "Di chuyển cùng đoàn"}
             </label>
             {travelWithParty && (
               <>
-                <label htmlFor="rsvp-pickup">Điểm đón</label>
+                <label htmlFor="rsvp-pickup">{jp ? "乗車場所" : "Điểm đón"}</label>
                 <select
                   id="rsvp-pickup"
                   value={pickupLocation}
@@ -193,7 +219,13 @@ export function RsvpForm({ side: initialSide }: { side: WeddingSide }) {
         )}
 
         <button className="button primary" disabled={sending} type="submit">
-          {sending ? "Đang lưu…" : "Gửi xác nhận"}
+          {sending
+            ? jp
+              ? "送信中…"
+              : "Đang lưu…"
+            : jp
+              ? "出欠を送信"
+              : "Gửi xác nhận"}
           <Icon name="send" size={17} />
         </button>
         {feedback && (

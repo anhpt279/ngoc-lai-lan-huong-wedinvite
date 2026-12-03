@@ -7,33 +7,47 @@ import type { WeddingSide } from "@/lib/wedding";
 
 function PersonalizedGuestName() {
   const searchParams = useSearchParams();
-  return searchParams.get("guest")?.trim() || "Quý khách";
+  return (
+    searchParams.get("guest")?.trim() ||
+    (searchParams.get("jp") === "true" ? "お客様" : "Quý khách")
+  );
 }
 
-export function GuestName() {
+export function GuestName({ jp = false }: { jp?: boolean }) {
   return (
-    <Suspense fallback="Quý khách">
+    <Suspense fallback={jp ? "お客様" : "Quý khách"}>
       <PersonalizedGuestName />
     </Suspense>
   );
 }
 
-function SideLinks({ side, guest = "" }: { side: WeddingSide; guest?: string }) {
-  const query = guest ? `?${new URLSearchParams({ guest })}` : "";
+function SideLinks({
+  side,
+  guest = "",
+  jp = false,
+}: {
+  side: WeddingSide;
+  guest?: string;
+  jp?: boolean;
+}) {
+  const params = new URLSearchParams();
+  if (guest) params.set("guest", guest);
+  if (jp) params.set("jp", "true");
+  const query = params.size ? `?${params}` : "";
   return (
     <>
       <Link
         href={`/nha-trai${query}`}
         aria-current={side === "nha-trai" ? "page" : undefined}
       >
-        Nhà trai
+        {jp ? "新郎側" : "Nhà trai"}
       </Link>
       <span aria-hidden="true">·</span>
       <Link
         href={`/nha-gai${query}`}
         aria-current={side === "nha-gai" ? "page" : undefined}
       >
-        Nhà gái
+        {jp ? "新婦側" : "Nhà gái"}
       </Link>
     </>
   );
@@ -41,13 +55,25 @@ function SideLinks({ side, guest = "" }: { side: WeddingSide; guest?: string }) 
 
 function PersonalizedSideLinks({ side }: { side: WeddingSide }) {
   const searchParams = useSearchParams();
-  return <SideLinks side={side} guest={searchParams.get("guest")?.trim()} />;
+  return (
+    <SideLinks
+      side={side}
+      guest={searchParams.get("guest")?.trim()}
+      jp={searchParams.get("jp") === "true"}
+    />
+  );
 }
 
-export function SideSwitch({ side }: { side: WeddingSide }) {
+export function SideSwitch({
+  side,
+  jp = false,
+}: {
+  side: WeddingSide;
+  jp?: boolean;
+}) {
   return (
-    <nav className="side-switch" aria-label="Chọn thiệp mời">
-      <Suspense fallback={<SideLinks side={side} />}>
+    <nav className="side-switch" aria-label={jp ? "招待状を選ぶ" : "Chọn thiệp mời"}>
+      <Suspense fallback={<SideLinks side={side} jp={jp} />}>
         <PersonalizedSideLinks side={side} />
       </Suspense>
     </nav>
