@@ -100,7 +100,7 @@ export function WeddingPage({ side }: { side: WeddingSide }) {
             <h1 id="couple-names" className="handwriting" tabIndex={-1}>
               {coupleTitle}
             </h1>
-            <p>Trân trọng báo tin</p>
+            <p>Save the date</p>
             <time dateTime={schedule.date}>{dateLabel}</time>
           </div>
         </section>
