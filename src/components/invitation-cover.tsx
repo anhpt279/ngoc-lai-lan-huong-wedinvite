@@ -28,8 +28,7 @@ export function InvitationCover({
   useEffect(() => {
     let alreadyOpened = false;
     try {
-      alreadyOpened =
-        sessionStorage.getItem(INVITATION_OPENED_KEY) === "true";
+      alreadyOpened = sessionStorage.getItem(INVITATION_OPENED_KEY) === "true";
     } catch (error) {
       console.error("Không thể đọc trạng thái mở thiệp.", error);
     }
@@ -102,16 +101,9 @@ export function InvitationCover({
         <h2 id="opening-title" className="handwriting">
           {names}
         </h2>
-        <span className="opening-seal" aria-hidden="true">
-          {initials[0]}
-          <Icon name="heart" size={19} />
-          {initials[1]}
-        </span>
         <p className="opening-date">{date}</p>
         <div className="opening-recipient">
-          <p className="opening-label">
-            Trân trọng kính mời
-          </p>
+          <p className="opening-label">Trân trọng kính mời</p>
           <p className="opening-guest">Quý Khách</p>
         </div>
         <button
