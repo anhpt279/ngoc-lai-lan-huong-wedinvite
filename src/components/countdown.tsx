@@ -12,11 +12,9 @@ type Remaining = {
 export function Countdown({
   date,
   time,
-  jp = false,
 }: {
   date: string;
   time: string;
-  jp?: boolean;
 }) {
   const [remaining, setRemaining] = useState<Remaining | null>(null);
   useEffect(() => {
@@ -65,10 +63,10 @@ export function Countdown({
   }, [date, time]);
 
   const cells = [
-    { label: jp ? "日" : "Ngày", value: remaining?.days },
-    { label: jp ? "時間" : "Giờ", value: remaining?.hours },
-    { label: jp ? "分" : "Phút", value: remaining?.minutes },
-    { label: jp ? "秒" : "Giây", value: remaining?.seconds },
+    { label: "Ngày", value: remaining?.days },
+    { label: "Giờ", value: remaining?.hours },
+    { label: "Phút", value: remaining?.minutes },
+    { label: "Giây", value: remaining?.seconds },
   ];
   return (
     <div className="countdown" aria-live="off">
@@ -78,9 +76,7 @@ export function Countdown({
             className="countdown-number"
             aria-label={
               cell.value == null
-                ? jp
-                  ? `${cell.label} 未定`
-                  : `${cell.label} để trống`
+                ? `${cell.label} để trống`
                 : undefined
             }
           >

@@ -3,13 +3,13 @@
 import { useSyncExternalStore } from "react";
 import {
   getWeddingMusicSnapshot,
-  isAutoplayBlockedError,
+  isExpectedPlaybackError,
   pauseWeddingMusic,
   playWeddingMusic,
   subscribeToWeddingMusic,
 } from "@/lib/wedding-music";
 
-export function MusicToggle({ jp = false }: { jp?: boolean }) {
+export function MusicToggle() {
   const musicPlaying = useSyncExternalStore(
     subscribeToWeddingMusic,
     getWeddingMusicSnapshot,
@@ -22,7 +22,7 @@ export function MusicToggle({ jp = false }: { jp?: boolean }) {
       return;
     }
     void playWeddingMusic().catch((error: unknown) => {
-      if (!isAutoplayBlockedError(error)) {
+      if (!isExpectedPlaybackError(error)) {
         console.error("Không thể phát nhạc thiệp cưới.", error);
       }
     });
@@ -33,13 +33,7 @@ export function MusicToggle({ jp = false }: { jp?: boolean }) {
       type="button"
       className="floating-music-toggle"
       aria-label={
-        musicPlaying
-          ? jp
-            ? "音楽を停止"
-            : "Tắt nhạc"
-          : jp
-            ? "音楽を再生"
-            : "Bật nhạc"
+        musicPlaying ? "Tắt nhạc" : "Bật nhạc"
       }
       aria-pressed={musicPlaying}
       onClick={toggleMusic}

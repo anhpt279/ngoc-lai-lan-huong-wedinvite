@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import { useEffect, useRef, useState } from "react";
 
 export function Photo({
@@ -11,14 +11,14 @@ export function Photo({
   reveal = false,
   sizes = "(max-width: 700px) 90vw, 45vw",
 }: {
-  src: string;
+  src: StaticImageData;
   alt: string;
   className?: string;
   priority?: boolean;
   reveal?: boolean;
   sizes?: string;
 }) {
-  const [failedSource, setFailedSource] = useState<string | null>(null);
+  const [failedSource, setFailedSource] = useState<StaticImageData | null>(null);
   const [visible, setVisible] = useState(true);
   const frame = useRef<HTMLDivElement>(null);
   const showImage = Boolean(src) && failedSource !== src;
@@ -46,6 +46,7 @@ export function Photo({
     <div
       ref={frame}
       className={`photo ${className}`}
+      style={{ aspectRatio: `${src.width} / ${src.height}` }}
       data-reveal={reveal || undefined}
       data-visible={reveal ? visible : undefined}
       role={showImage ? undefined : "img"}

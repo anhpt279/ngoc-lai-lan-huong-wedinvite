@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/lora";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "./globals.css";
-import { INVITATION_OPENED_KEY } from "@/lib/invitation-state";
-import { DocumentLanguage } from "@/components/document-language";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
@@ -17,48 +14,32 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Tiến Anh & Thanh Hoa · Thiệp mời lễ cưới",
-    template: "%s · Tiến Anh & Thanh Hoa",
+    default: "Ngọc Lai & Lan Hương · Thiệp mời lễ cưới",
+    template: "%s · Ngọc Lai & Lan Hương",
   },
   description:
-    "Trân trọng kính mời bạn chung vui trong ngày cưới của Phạm Tiến Anh và Nguyễn Thanh Hoa, ngày 12 tháng 12 năm 2026.",
+    "Trân trọng kính mời bạn chung vui trong lễ thành hôn của Ngọc Lai và Lan Hương, ngày 17 tháng 01 năm 2027.",
   openGraph: {
-    title: "Tiến Anh & Thanh Hoa · Chúng mình sắp cưới",
-    description: "Thương mời bạn đến chung vui · 12.12.2026",
+    title: "Ngọc Lai & Lan Hương · Lễ thành hôn",
+    description: "Trân trọng kính mời bạn đến chung vui · 17.01.2027",
     locale: "vi_VN",
     type: "website",
-    siteName: "Tiến Anh & Thanh Hoa",
+    siteName: "Ngọc Lai & Lan Hương",
   },
-  twitter: { card: "summary", title: "Tiến Anh & Thanh Hoa · 12.12.2026" },
+  twitter: { card: "summary", title: "Ngọc Lai & Lan Hương · 17.01.2027" },
 };
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#fbf7f1",
+  themeColor: "#17372e",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `document.documentElement.lang =
-              new URLSearchParams(location.search).get("jp") === "true" ? "ja" : "vi";
-            try {
-              if (sessionStorage.getItem(${JSON.stringify(INVITATION_OPENED_KEY)}) === "true") {
-                document.documentElement.dataset.invitationOpened = "true";
-              }
-            } catch {}`,
-          }}
-        />
-      </head>
+    <html lang="vi">
       <body>
-        <Suspense fallback={null}>
-          <DocumentLanguage />
-        </Suspense>
         <a className="skip-link" id="skip-link" href="#main">
           Đến nội dung chính
         </a>
